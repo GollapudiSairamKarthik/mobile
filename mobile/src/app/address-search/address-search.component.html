@@ -1,0 +1,70 @@
+<StackLayout class="page">
+    <GridLayout rows="auto, auto, auto, *" class="container">
+        <!-- Header -->
+        <StackLayout row="0" class="header">
+            <GridLayout columns="auto, *" class="header-row">
+                <Button col="0" text="← Back" class="btn btn-secondary" (tap)="goBack()"></Button>
+                <Label col="1" text="Search Addresses" class="page-title"></Label>
+            </GridLayout>
+        </StackLayout>
+
+        <!-- Search Filters -->
+        <StackLayout row="1" class="search-section">
+            <Label text="Search by Location" class="section-title"></Label>
+            <GridLayout columns="*, *, *" class="filter-row">
+                <TextField col="0" [(ngModel)]="cityFilter" hint="City" class="filter-field"></TextField>
+                <TextField col="1" [(ngModel)]="stateFilter" hint="State" class="filter-field"></TextField>
+                <TextField col="2" [(ngModel)]="pinCodeFilter" hint="Pin Code" class="filter-field"></TextField>
+            </GridLayout>
+            <GridLayout columns="*, *" class="action-row">
+                <Button col="0" text="Search" class="btn btn-primary" (tap)="onSearch()"></Button>
+                <Button col="1" text="Clear Filters" class="btn btn-secondary" (tap)="clearFilters()"></Button>
+            </GridLayout>
+        </StackLayout>
+
+        <!-- Loading indicator -->
+        <ActivityIndicator row="2" [busy]="loading" class="activity-indicator"></ActivityIndicator>
+
+        <!-- Results -->
+        <ScrollView row="3">
+            <StackLayout>
+                <Label *ngIf="addresses.length === 0 && !loading && (cityFilter || stateFilter || pinCodeFilter)" 
+                       text="No addresses found matching your search criteria" 
+                       class="no-data"></Label>
+                
+                <Label *ngIf="addresses.length === 0 && !loading && !cityFilter && !stateFilter && !pinCodeFilter" 
+                       text="Enter search criteria above to find addresses" 
+                       class="no-data"></Label>
+                
+                <StackLayout *ngFor="let address of addresses" class="address-item">
+                    <GridLayout columns="*, auto, auto" class="address-header">
+                        <StackLayout col="0" (tap)="onCustomerTap(address)">
+                            <Label [text]="address.first_name + ' ' + address.last_name" class="customer-name"></Label>
+                            <Label [text]="address.phone_number" class="customer-phone"></Label>
+                        </StackLayout>
+                        <Button col="1" text="View Customer" class="btn btn-info btn-xs" (tap)="onCustomerTap(address)"></Button>
+                        <Button col="2" text="Edit Address" class="btn btn-warning btn-xs" (tap)="onEditAddress(address)"></Button>
+                    </GridLayout>
+                    
+                    <StackLayout class="address-details">
+                        <Label [text]="address.address_type.toUpperCase() + (address.is_primary ? ' (Primary)' : '')" 
+                               class="address-type"></Label>
+                        <Label [text]="address.address_line1" class="address-line"></Label>
+                        <Label *ngIf="address.address_line2" [text]="address.address_line2" class="address-line"></Label>
+                        <Label [text]="address.city + ', ' + address.state + ' - ' + address.pin_code" 
+                               class="address-location"></Label>
+                    </StackLayout>
+                </StackLayout>
+            </StackLayout>
+        </ScrollView>
+
+        <!-- Pagination -->
+        <GridLayout rows="auto" columns="*, auto, *" class="pagination" *ngIf="totalPages > 1">
+            <Button col="0" text="Previous" class="btn btn-secondary" 
+                    [isEnabled]="currentPage > 1" (tap)="previousPage()"></Button>
+            <Label col="1" [text]="'Page ' + currentPage + ' of ' + totalPages + ' (' + totalCount + ' results)'" class="page-info"></Label>
+            <Button col="2" text="Next" class="btn btn-secondary" 
+                    [isEnabled]="currentPage < totalPages" (tap)="nextPage()"></Button>
+        </GridLayout>
+    </GridLayout>
+</StackLayout>

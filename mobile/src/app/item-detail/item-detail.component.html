@@ -1,0 +1,78 @@
+<StackLayout class="page">
+    <GridLayout rows="auto, *" class="container">
+        <!-- Header -->
+        <StackLayout row="0" class="header">
+            <GridLayout columns="auto, *, auto" class="header-row">
+                <Button col="0" text="← Back" class="btn btn-secondary" (tap)="goBack()"></Button>
+                <Label col="1" text="Customer Details" class="page-title"></Label>
+                <Button col="2" text="Edit" class="btn btn-primary" (tap)="onEditCustomer()"></Button>
+            </GridLayout>
+        </StackLayout>
+
+        <!-- Loading indicator -->
+        <ActivityIndicator row="1" [busy]="loading" class="activity-indicator" *ngIf="loading"></ActivityIndicator>
+
+        <!-- Customer Details -->
+        <ScrollView row="1" *ngIf="!loading && customer">
+            <StackLayout class="details-container">
+                <!-- Customer Info -->
+                <StackLayout class="info-section">
+                    <Label text="Customer Information" class="section-title"></Label>
+                    <GridLayout rows="auto, auto, auto, auto" columns="120, *" class="info-grid">
+                        <Label row="0" col="0" text="Name:" class="label"></Label>
+                        <Label row="0" col="1" [text]="customer.first_name + ' ' + customer.last_name" class="value"></Label>
+                        
+                        <Label row="1" col="0" text="Phone:" class="label"></Label>
+                        <Label row="1" col="1" [text]="customer.phone_number" class="value"></Label>
+                        
+                        <Label row="2" col="0" text="Email:" class="label"></Label>
+                        <Label row="2" col="1" [text]="customer.email || 'Not provided'" class="value"></Label>
+                        
+                        <Label row="3" col="0" text="Status:" class="label"></Label>
+                        <Label row="3" col="1" [text]="customer.address_status" class="value status"></Label>
+                    </GridLayout>
+                </StackLayout>
+
+                <!-- Addresses Section -->
+                <StackLayout class="info-section">
+                    <GridLayout columns="*, auto" class="section-header">
+                        <Label col="0" text="Addresses" class="section-title"></Label>
+                        <Button col="1" text="+ Add Address" class="btn btn-success btn-sm" (tap)="onAddAddress()"></Button>
+                    </GridLayout>
+                    
+                    <Label *ngIf="!customer.addresses || customer.addresses.length === 0" 
+                           text="No addresses found" class="no-data"></Label>
+                    
+                    <StackLayout *ngFor="let address of customer.addresses" class="address-item">
+                        <GridLayout columns="*, auto, auto" class="address-header">
+                            <StackLayout col="0">
+                                <Label [text]="address.address_type.toUpperCase() + (address.is_primary ? ' (Primary)' : '')" 
+                                       class="address-type"></Label>
+                            </StackLayout>
+                            <Button col="1" text="Edit" class="btn btn-warning btn-xs" (tap)="onEditAddress(address)"></Button>
+                            <Button col="2" text="Delete" class="btn btn-danger btn-xs" (tap)="onDeleteAddress(address)"></Button>
+                        </GridLayout>
+                        
+                        <StackLayout class="address-details">
+                            <Label [text]="address.address_line1" class="address-line"></Label>
+                            <Label *ngIf="address.address_line2" [text]="address.address_line2" class="address-line"></Label>
+                            <Label [text]="address.city + ', ' + address.state + ' - ' + address.pin_code" 
+                                   class="address-location"></Label>
+                        </StackLayout>
+                    </StackLayout>
+                </StackLayout>
+
+                <!-- Actions -->
+                <StackLayout class="actions-section">
+                    <Button text="Delete Customer" class="btn btn-danger btn-full" (tap)="onDeleteCustomer()"></Button>
+                </StackLayout>
+            </StackLayout>
+        </ScrollView>
+
+        <!-- Error state -->
+        <StackLayout row="1" *ngIf="!loading && !customer" class="error-container">
+            <Label text="Customer not found" class="error-message"></Label>
+            <Button text="Go Back" class="btn btn-secondary" (tap)="goBack()"></Button>
+        </StackLayout>
+    </GridLayout>
+</StackLayout>

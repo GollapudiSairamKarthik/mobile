@@ -1,0 +1,29 @@
+{
+  "name": "mobile-app-project",
+  "version": "1.0.0",
+  "description": "NativeScript Angular mobile app with Node.js backend and CockroachDB",
+  "main": "index.js",
+  "scripts": {
+    "start": "node backend/server.js",
+    "dev": "nodemon backend/server.js",
+    "mobile:android": "cd mobile && ns run android",
+    "mobile:ios": "cd mobile && ns run ios",
+    "mobile:build": "cd mobile && ns build"
+  },
+  "keywords": ["nativescript", "angular", "nodejs", "cockroachdb", "mobile"],
+  "author": "Your Name",
+  "license": "MIT",
+  "dependencies": {
+    "express": "^4.18.2",
+    "cors": "^2.8.5",
+    "helmet": "^7.0.0",
+    "dotenv": "^16.3.1",
+    "pg": "^8.11.3",
+    "bcryptjs": "^2.4.3",
+    "jsonwebtoken": "^9.0.2",
+    "express-validator": "^7.0.1"
+  },
+  "devDependencies": {
+    "nodemon": "^3.0.1"
+  }
+}

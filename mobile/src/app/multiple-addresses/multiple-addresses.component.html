@@ -1,0 +1,62 @@
+<StackLayout class="page">
+    <GridLayout rows="auto, auto, *" class="container">
+        <!-- Header -->
+        <StackLayout row="0" class="header">
+            <GridLayout columns="auto, *, auto" class="header-row">
+                <Button col="0" text="← Back" class="btn btn-secondary" (tap)="goBack()"></Button>
+                <Label col="1" text="Multiple Addresses" class="page-title"></Label>
+                <Label col="2" [text]="'(' + totalCount + ')'" class="count-label"></Label>
+            </GridLayout>
+        </StackLayout>
+
+        <!-- Loading indicator -->
+        <ActivityIndicator row="1" [busy]="loading" class="activity-indicator"></ActivityIndicator>
+
+        <!-- Customer List -->
+        <ScrollView row="2">
+            <StackLayout>
+                <Label *ngIf="customers.length === 0 && !loading" 
+                       text="No customers with multiple addresses found" 
+                       class="no-data"></Label>
+                
+                <StackLayout *ngFor="let customer of customers" class="customer-item">
+                    <GridLayout columns="*, auto" class="customer-header" (tap)="onCustomerTap(customer)">
+                        <StackLayout col="0">
+                            <Label [text]="customer.first_name + ' ' + customer.last_name" class="customer-name"></Label>
+                            <Label [text]="customer.phone_number" class="customer-phone"></Label>
+                            <Label [text]="customer.address_count + ' addresses'" class="address-count"></Label>
+                        </StackLayout>
+                        <Label col="1" text="→" class="nav-arrow"></Label>
+                    </GridLayout>
+                    
+                    <!-- Address List -->
+                    <StackLayout class="addresses-container">
+                        <StackLayout *ngFor="let address of customer.addresses" class="address-item">
+                            <GridLayout columns="*, auto" class="address-row">
+                                <StackLayout col="0">
+                                    <Label [text]="address.address_type.toUpperCase() + (address.is_primary ? ' (Primary)' : '')" 
+                                           class="address-type"></Label>
+                                    <Label [text]="address.address_line1" class="address-line"></Label>
+                                    <Label *ngIf="address.address_line2" [text]="address.address_line2" class="address-line"></Label>
+                                    <Label [text]="address.city + ', ' + address.state + ' - ' + address.pin_code" 
+                                           class="address-location"></Label>
+                                </StackLayout>
+                                <Button col="1" text="Edit" class="btn btn-warning btn-xs" 
+                                        (tap)="onEditAddress(customer, address)"></Button>
+                            </GridLayout>
+                        </StackLayout>
+                    </StackLayout>
+                </StackLayout>
+            </StackLayout>
+        </ScrollView>
+
+        <!-- Pagination -->
+        <GridLayout rows="auto" columns="*, auto, *" class="pagination" *ngIf="totalPages > 1">
+            <Button col="0" text="Previous" class="btn btn-secondary" 
+                    [isEnabled]="currentPage > 1" (tap)="previousPage()"></Button>
+            <Label col="1" [text]="'Page ' + currentPage + ' of ' + totalPages" class="page-info"></Label>
+            <Button col="2" text="Next" class="btn btn-secondary" 
+                    [isEnabled]="currentPage < totalPages" (tap)="nextPage()"></Button>
+        </GridLayout>
+    </GridLayout>
+</StackLayout>

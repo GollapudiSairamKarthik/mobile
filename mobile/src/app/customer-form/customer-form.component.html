@@ -1,0 +1,73 @@
+<StackLayout class="page">
+    <GridLayout rows="auto, *" class="container">
+        <!-- Header -->
+        <StackLayout row="0" class="header">
+            <GridLayout columns="auto, *, auto" class="header-row">
+                <Button col="0" text="← Cancel" class="btn btn-secondary" (tap)="onCancel()"></Button>
+                <Label col="1" [text]="isEditMode ? 'Edit Customer' : 'Create Customer'" class="page-title"></Label>
+                <Button col="2" text="Save" class="btn btn-primary" [isEnabled]="!saving" (tap)="onSave()"></Button>
+            </GridLayout>
+        </StackLayout>
+
+        <!-- Loading indicator -->
+        <ActivityIndicator row="1" [busy]="loading" class="activity-indicator" *ngIf="loading"></ActivityIndicator>
+
+        <!-- Form -->
+        <ScrollView row="1" *ngIf="!loading">
+            <StackLayout class="form-container">
+                <StackLayout class="form-section">
+                    <Label text="Customer Information" class="section-title"></Label>
+                    
+                    <StackLayout class="field-group">
+                        <Label text="First Name *" class="field-label"></Label>
+                        <TextField [(ngModel)]="customer.first_name" 
+                                   hint="Enter first name" 
+                                   class="field-input"
+                                   autocorrect="false"></TextField>
+                    </StackLayout>
+                    
+                    <StackLayout class="field-group">
+                        <Label text="Last Name *" class="field-label"></Label>
+                        <TextField [(ngModel)]="customer.last_name" 
+                                   hint="Enter last name" 
+                                   class="field-input"
+                                   autocorrect="false"></TextField>
+                    </StackLayout>
+                    
+                    <StackLayout class="field-group">
+                        <Label text="Phone Number *" class="field-label"></Label>
+                        <TextField [(ngModel)]="customer.phone_number" 
+                                   hint="Enter phone number" 
+                                   class="field-input"
+                                   keyboardType="phone"
+                                   autocorrect="false"></TextField>
+                    </StackLayout>
+                    
+                    <StackLayout class="field-group">
+                        <Label text="Email (Optional)" class="field-label"></Label>
+                        <TextField [(ngModel)]="customer.email" 
+                                   hint="Enter email address" 
+                                   class="field-input"
+                                   keyboardType="email"
+                                   autocorrect="false"></TextField>
+                    </StackLayout>
+                </StackLayout>
+
+                <!-- Save Button -->
+                <StackLayout class="actions-section">
+                    <Button [text]="saving ? 'Saving...' : (isEditMode ? 'Update Customer' : 'Create Customer')" 
+                            class="btn btn-primary btn-full" 
+                            [isEnabled]="!saving" 
+                            (tap)="onSave()"></Button>
+                    
+                    <Button text="Cancel" 
+                            class="btn btn-secondary btn-full" 
+                            [isEnabled]="!saving" 
+                            (tap)="onCancel()"></Button>
+                </StackLayout>
+
+                <Label text="* Required fields" class="required-note"></Label>
+            </StackLayout>
+        </ScrollView>
+    </GridLayout>
+</StackLayout>

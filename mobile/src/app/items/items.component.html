@@ -1,0 +1,53 @@
+<StackLayout class="page">
+    <GridLayout rows="auto, auto, auto, *" class="container">
+        <!-- Header -->
+        <StackLayout row="0" class="header">
+            <Label text="Customer List" class="page-title"></Label>
+            <Button text="+ Create Customer" class="btn btn-success" (tap)="onCreateCustomer()"></Button>
+        </StackLayout>
+
+        <!-- Search and Filters -->
+        <StackLayout row="1" class="search-section">
+            <TextField [(ngModel)]="searchText" hint="Search by name or phone..." class="search-field"></TextField>
+            <GridLayout columns="*, *, *" class="filter-row">
+                <TextField col="0" [(ngModel)]="cityFilter" hint="City" class="filter-field"></TextField>
+                <TextField col="1" [(ngModel)]="stateFilter" hint="State" class="filter-field"></TextField>
+                <TextField col="2" [(ngModel)]="pinCodeFilter" hint="Pin Code" class="filter-field"></TextField>
+            </GridLayout>
+            <GridLayout columns="*, *, *" class="action-row">
+                <Button col="0" text="Search" class="btn btn-primary" (tap)="onSearch()"></Button>
+                <Button col="1" text="Clear Filters" class="btn btn-secondary" (tap)="clearFilters()"></Button>
+                <Button col="2" text="Sort {{sortOrder}}" class="btn btn-info" (tap)="changeSortOrder()"></Button>
+            </GridLayout>
+        </StackLayout>
+
+        <!-- Loading indicator -->
+        <ActivityIndicator row="2" [busy]="loading" class="activity-indicator"></ActivityIndicator>
+
+        <!-- Customer List -->
+        <ScrollView row="3">
+            <StackLayout>
+                <Label *ngIf="customers.length === 0 && !loading" text="No customers found" class="no-data"></Label>
+                
+                <StackLayout *ngFor="let customer of customers" class="customer-item">
+                    <GridLayout columns="*, auto, auto" class="customer-header">
+                        <StackLayout col="0" (tap)="onCustomerTap(customer)">
+                            <Label [text]="customer.first_name + ' ' + customer.last_name" class="customer-name"></Label>
+                            <Label [text]="customer.phone_number" class="customer-phone"></Label>
+                            <Label [text]="customer.address_status" class="address-status"></Label>
+                        </StackLayout>
+                        <Button col="1" text="Edit" class="btn btn-sm btn-warning" (tap)="onEditCustomer(customer)"></Button>
+                        <Button col="2" text="Delete" class="btn btn-sm btn-danger" (tap)="onDeleteCustomer(customer)"></Button>
+                    </GridLayout>
+                </StackLayout>
+            </StackLayout>
+        </ScrollView>
+
+        <!-- Pagination -->
+        <GridLayout rows="auto" columns="*, auto, *" class="pagination">
+            <Button col="0" text="Previous" class="btn btn-secondary" [isEnabled]="currentPage > 1" (tap)="previousPage()"></Button>
+            <Label col="1" [text]="'Page ' + currentPage + ' of ' + totalPages" class="page-info"></Label>
+            <Button col="2" text="Next" class="btn btn-secondary" [isEnabled]="currentPage < totalPages" (tap)="nextPage()"></Button>
+        </GridLayout>
+    </GridLayout>
+</StackLayout>

@@ -1,0 +1,96 @@
+<StackLayout class="page">
+    <GridLayout rows="auto, *" class="container">
+        <!-- Header -->
+        <StackLayout row="0" class="header">
+            <GridLayout columns="auto, *, auto" class="header-row">
+                <Button col="0" text="← Cancel" class="btn btn-secondary" (tap)="onCancel()"></Button>
+                <Label col="1" [text]="isEditMode ? 'Edit Address' : 'Add Address'" class="page-title"></Label>
+                <Button col="2" text="Save" class="btn btn-success" [isEnabled]="!saving" (tap)="onSave()"></Button>
+            </GridLayout>
+        </StackLayout>
+
+        <!-- Loading indicator -->
+        <ActivityIndicator row="1" [busy]="loading || saving" class="activity-indicator" *ngIf="loading || saving"></ActivityIndicator>
+
+        <!-- Address Form -->
+        <ScrollView row="1" *ngIf="!loading">
+            <StackLayout class="form-container">
+                <!-- Customer Info (if available) -->
+                <StackLayout *ngIf="customer" class="customer-info">
+                    <Label text="Customer Information" class="section-title"></Label>
+                    <Label [text]="customer.first_name + ' ' + customer.last_name" class="customer-name"></Label>
+                    <Label [text]="customer.phone_number" class="customer-phone"></Label>
+                </StackLayout>
+
+                <!-- Address Form -->
+                <StackLayout class="form-section">
+                    <Label text="Address Details" class="section-title"></Label>
+                    
+                    <StackLayout class="form-group">
+                        <Label text="Address Line 1 *" class="form-label"></Label>
+                        <TextField [(ngModel)]="address.address_line1" 
+                                   hint="Enter street address" 
+                                   class="form-field"></TextField>
+                    </StackLayout>
+
+                    <StackLayout class="form-group">
+                        <Label text="Address Line 2" class="form-label"></Label>
+                        <TextField [(ngModel)]="address.address_line2" 
+                                   hint="Apartment, suite, etc. (optional)" 
+                                   class="form-field"></TextField>
+                    </StackLayout>
+
+                    <GridLayout columns="*, *" class="form-row">
+                        <StackLayout col="0" class="form-group">
+                            <Label text="City *" class="form-label"></Label>
+                            <TextField [(ngModel)]="address.city" 
+                                       hint="Enter city" 
+                                       class="form-field"></TextField>
+                        </StackLayout>
+
+                        <StackLayout col="1" class="form-group">
+                            <Label text="State *" class="form-label"></Label>
+                            <TextField [(ngModel)]="address.state" 
+                                       hint="Enter state" 
+                                       class="form-field"></TextField>
+                        </StackLayout>
+                    </GridLayout>
+
+                    <StackLayout class="form-group">
+                        <Label text="Pin Code *" class="form-label"></Label>
+                        <TextField [(ngModel)]="address.pin_code" 
+                                   hint="Enter 6-digit pin code" 
+                                   keyboardType="number"
+                                   class="form-field"></TextField>
+                    </StackLayout>
+
+                    <StackLayout class="form-group">
+                        <Label text="Address Type" class="form-label"></Label>
+                        <ListPicker [items]="addressTypes" 
+                                    [selectedIndex]="getSelectedTypeIndex()"
+                                    (selectedIndexChange)="onAddressTypeChange($event)"
+                                    class="form-picker"></ListPicker>
+                    </StackLayout>
+
+                    <StackLayout class="form-group">
+                        <GridLayout columns="auto, *" class="checkbox-row">
+                            <Switch col="0" [(ngModel)]="address.is_primary" class="form-switch"></Switch>
+                            <Label col="1" text="Set as primary address" class="checkbox-label"></Label>
+                        </GridLayout>
+                    </StackLayout>
+                </StackLayout>
+
+                <!-- Form Actions -->
+                <StackLayout class="form-actions">
+                    <Button [text]="isEditMode ? 'Update Address' : 'Create Address'" 
+                            class="btn btn-primary btn-full" 
+                            [isEnabled]="!saving"
+                            (tap)="onSave()"></Button>
+                    <Button text="Cancel" 
+                            class="btn btn-secondary btn-full" 
+                            (tap)="onCancel()"></Button>
+                </StackLayout>
+            </StackLayout>
+        </ScrollView>
+    </GridLayout>
+</StackLayout>

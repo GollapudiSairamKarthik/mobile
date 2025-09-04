@@ -1,0 +1,10 @@
+<StackLayout class="home-container">
+    <Label text="Customer Management System" class="title"></Label>
+    
+    <GridLayout rows="auto, auto, auto, auto, auto" class="menu-grid">
+        <Button row="0" text="View All Customers" class="btn btn-primary" (tap)="navigateToCustomers()"></Button>
+        <Button row="1" text="Create New Customer" class="btn btn-success" (tap)="navigateToCreateCustomer()"></Button>
+        <Button row="2" text="Multiple Addresses" class="btn btn-warning" (tap)="navigateToMultipleAddresses()"></Button>
+        <Button row="3" text="Search by Location" class="btn btn-info" (tap)="navigateToAddressSearch()"></Button>
+    </GridLayout>
+</StackLayout>

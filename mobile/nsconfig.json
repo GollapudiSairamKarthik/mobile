@@ -1,0 +1,4 @@
+{
+  "useLegacyWorkflow": false,
+  "webpackConfigPath": "webpack.config.js"
+}

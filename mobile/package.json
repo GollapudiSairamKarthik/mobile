@@ -1,0 +1,45 @@
+{
+  "name": "customer-management-mobile",
+  "main": "./src/main.ts",
+  "version": "1.0.0",
+  "author": "Customer Management Team",
+  "description": "Customer Management Mobile Application",
+  "license": "MIT",
+  "repository": "",
+  "nativescript": {
+    "id": "com.customer.management",
+    "tns-android": {
+      "version": "8.5.0"
+    }
+  },
+  "scripts": {
+    "build.plugin": "npx tsc -skipLibCheck -d",
+    "clean": "ns clean",
+    "demo.ios": "npm run build.plugin && cd ../demo && ns run ios",
+    "demo.android": "npm run build.plugin && cd ../demo && ns run android"
+  },
+  "dependencies": {
+    "@angular/animations": "~16.0.0",
+    "@angular/common": "~16.0.0",
+    "@angular/compiler": "~16.0.0",
+    "@angular/core": "~16.0.0",
+    "@angular/forms": "~16.0.0",
+    "@angular/platform-browser": "~16.0.0",
+    "@angular/platform-browser-dynamic": "~16.0.0",
+    "@angular/router": "~16.0.0",
+    "@nativescript/angular": "~16.0.0",
+    "@nativescript/core": "~8.5.0",
+    "@nativescript/theme": "~3.0.2",
+    "rxjs": "~7.8.0",
+    "zone.js": "~0.13.0"
+  },
+  "devDependencies": {
+    "@angular/compiler-cli": "~16.0.0",
+    "@nativescript/android": "8.5.0",
+    "@nativescript/ios": "8.5.0",
+    "@nativescript/types": "~8.5.0",
+    "@nativescript/webpack": "~5.0.0",
+    "@ngtools/webpack": "~16.0.0",
+    "typescript": "~5.0.0"
+  }
+}
